@@ -207,3 +207,33 @@ def plot_dxf(file_path):
     plt.ylabel("Y")
     plt.grid(True)
     plt.show()
+
+# new features: number of vertices
+
+def get_number_of_vertices(path):
+    doc = ezdxf.readfile(path)
+    msp = doc.modelspace()
+
+    vertices = set()
+
+    for e in msp:
+        etype = e.dxftype()
+        pts = []
+
+        if etype == "LINE":
+            pts = [e.dxf.start, e.dxf.end]
+
+        elif etype == "LWPOLYLINE":
+            pts = e.get_points("xy")
+
+        elif etype == "POLYLINE":
+            pts = [v.dxf.location for v in e.vertices]
+
+        elif etype == "ARC":
+            pts = [e.start_point, e.end_point]
+
+        for p in pts:
+            point = (round(p[0], 6), round(p[1], 6))
+            vertices.add(point)
+
+    return len(vertices)
