@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import ezdxf
 import matplotlib.pyplot as plt
 import math
@@ -196,3 +198,22 @@ def plot_dxf(file_path):
     plt.ylabel("Y")
     plt.grid(True)
     plt.show()
+
+
+if __name__ == "__main__":
+    file_path = (
+        Path(__file__).resolve().parent
+        / "DSF4E_Challenge1-2"
+        / "10991360"
+        / "Geo (80).DXF"
+    )
+
+    print("DXF bounds:", get_dxf_bounds(file_path))
+    print("Cutting length:", get_cutting_length(file_path))
+    print("Number of holes:", get_number_of_holes(file_path))
+
+    polygons, lines = load_dxf_geometry(file_path)
+    print(f"Loaded geometry: {len(polygons)} polygons, {len(lines)} lines")
+
+    print("Displaying DXF plot...")
+    plot_dxf(file_path)

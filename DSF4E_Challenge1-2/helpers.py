@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import ezdxf
 import matplotlib.pyplot as plt
 import math
@@ -11,7 +13,7 @@ def get_dxf_bounds(path):
         doc = ezdxf.readfile(path)
         msp = doc.modelspace()
 
-        min_x, min_y = float('inf'), float('pinf')
+        min_x, min_y = float('inf'), float('inf')
         max_x, max_y = float('-inf'), float('-inf')
 
         for e in msp:
@@ -231,7 +233,7 @@ def plot_dxf(file_path):
     plt.show()
 
 def bounding_box_area(file_path):
-    width, height = get_dxf_bounds(path)
+    width, height = get_dxf_bounds(file_path)
     if width is not None and height is not None:
         area = width*height
         print(f"Bounding box area:{area}")
@@ -239,3 +241,18 @@ def bounding_box_area(file_path):
     else:
         print("Could not determine DXF dimensions.")
         return None
+
+
+if __name__ == "__main__":
+    file_path = Path(__file__).resolve().parent / "10991360" / "Geo (15).DXF"
+
+    print("DXF bounds:", get_dxf_bounds(file_path))
+    print("Cutting length:", get_cutting_length(file_path))
+    print("Number of holes:", get_number_of_holes(file_path))
+
+    polygons, lines = load_dxf_geometry(file_path)
+    print(f"Loaded geometry: {len(polygons)} polygons, {len(lines)} lines")
+
+    bounding_box_area(file_path)
+    print("Displaying DXF plot...")
+    plot_dxf(file_path)

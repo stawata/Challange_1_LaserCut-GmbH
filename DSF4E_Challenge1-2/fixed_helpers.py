@@ -207,3 +207,9 @@ def plot_dxf(file_path):
     plt.ylabel("Y")
     plt.grid(True)
     plt.show()
+
+plot_dxf("/Users/santiagotawata/Desktop/KIT_WS 26:27/Data_science_for_engineerings/Challange_1_LaserCut-GmbH/DSF4E_Challenge1-2/10991360/Geo (15).DXF")
+print(get_number_of_holess("/Users/santiagotawata/Desktop/KIT_WS 26:27/Data_science_for_engineerings/Challange_1_LaserCut-GmbH/DSF4E_Challenge1-2/10991360/Geo (15).DXF"))
+#print(load_dxf_geometry("/Users/santiagotawata/Desktop/KIT_WS 26:27/Data_science_for_engineerings/Challange_1_LaserCut-GmbH/DSF4E_Challenge1-2/10991360/Geo (80).DXF"))
+print(get_dxf_bounds("/Users/santiagotawata/Desktop/KIT_WS 26:27/Data_science_for_engineerings/Challange_1_LaserCut-GmbH/DSF4E_Challenge1-2/10991360/Geo (15).DXF"))
+print(get_cutting_length("/Users/santiagotawata/Desktop/KIT_WS 26:27/Data_science_for_engineerings/Challange_1_LaserCut-GmbH/DSF4E_Challenge1-2/10991360/Geo (15).DXF"))
