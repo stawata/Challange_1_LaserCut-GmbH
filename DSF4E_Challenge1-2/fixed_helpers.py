@@ -4,8 +4,8 @@ import math
 from shapely import *
 from ezdxf.path import make_path
 from collections import Counter
-from shapely.ops import polygonize
-from shapely.geometry import Polygon
+from shapely.ops import polygonize, unary_union
+from shapely.geometry import Polygon, Point, linestring
 
 
 
@@ -44,7 +44,7 @@ def get_cutting_length(file_path):
 
 
 
-def get_number_of_holes(
+def get_number_of_holess(
     file_path,
     area_tolerance=1e-3,
     tolerance=0.01,
@@ -113,7 +113,8 @@ def load_dxf_geometry(file_path, tolerance=0.01):
         "CIRCLE",
         "ARC",
         "ELLIPSE",
-        "SPLINE"
+        "SPLINE",
+        "POINT"
     }
 
     for e in msp:
@@ -129,6 +130,12 @@ def load_dxf_geometry(file_path, tolerance=0.01):
                 if not (e.is_2d_polyline or e.is_3d_polyline):
                     print("Warning: Unsupported polyline type")
                     continue
+
+            # Handle POINT entities separately
+            if etype == "POINT":
+                location = e.dxf.location
+                lines.append(Point(location.x, location.y))
+                continue
 
             # Convert DXF entity into a path
             path = make_path(e)
@@ -187,9 +194,13 @@ def plot_dxf(file_path):
         plt.plot(x, y, color="black", linewidth=0.8)
 
     # Plot lines
+# Plot lines and points
     for line in lines:
-        x, y = line.xy
-        plt.plot(x, y, color="black", linewidth=0.8)
+        if line.geom_type == "Point":
+            plt.plot(line.x, line.y, "ro", markersize=3)
+        else:
+            x, y = line.xy
+            plt.plot(x, y, color="black", linewidth=0.8)
 
     plt.title(f"DXF Shape: {file_path}")
     plt.xlabel("X")
