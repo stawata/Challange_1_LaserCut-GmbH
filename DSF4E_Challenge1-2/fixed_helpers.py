@@ -208,8 +208,32 @@ def plot_dxf(file_path):
     plt.grid(True)
     plt.show()
 
-plot_dxf("/Users/santiagotawata/Desktop/KIT_WS 26:27/Data_science_for_engineerings/Challange_1_LaserCut-GmbH/DSF4E_Challenge1-2/10991360/Geo (15).DXF")
-print(get_number_of_holess("/Users/santiagotawata/Desktop/KIT_WS 26:27/Data_science_for_engineerings/Challange_1_LaserCut-GmbH/DSF4E_Challenge1-2/10991360/Geo (15).DXF"))
-#print(load_dxf_geometry("/Users/santiagotawata/Desktop/KIT_WS 26:27/Data_science_for_engineerings/Challange_1_LaserCut-GmbH/DSF4E_Challenge1-2/10991360/Geo (80).DXF"))
-print(get_dxf_bounds("/Users/santiagotawata/Desktop/KIT_WS 26:27/Data_science_for_engineerings/Challange_1_LaserCut-GmbH/DSF4E_Challenge1-2/10991360/Geo (15).DXF"))
-print(get_cutting_length("/Users/santiagotawata/Desktop/KIT_WS 26:27/Data_science_for_engineerings/Challange_1_LaserCut-GmbH/DSF4E_Challenge1-2/10991360/Geo (15).DXF"))
+# new features: number of vertices
+
+def get_number_of_vertices(path):
+    doc = ezdxf.readfile(path)
+    msp = doc.modelspace()
+
+    vertices = set()
+
+    for e in msp:
+        etype = e.dxftype()
+        pts = []
+
+        if etype == "LINE":
+            pts = [e.dxf.start, e.dxf.end]
+
+        elif etype == "LWPOLYLINE":
+            pts = e.get_points("xy")
+
+        elif etype == "POLYLINE":
+            pts = [v.dxf.location for v in e.vertices]
+
+        elif etype == "ARC":
+            pts = [e.start_point, e.end_point]
+
+        for p in pts:
+            point = (round(p[0], 6), round(p[1], 6))
+            vertices.add(point)
+
+    return len(vertices)
