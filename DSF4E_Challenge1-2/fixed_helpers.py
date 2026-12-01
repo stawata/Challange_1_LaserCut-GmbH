@@ -238,4 +238,3 @@ def get_number_of_vertices(path):
 
     return len(vertices)
 
-print(get_number_of_holes("/Users/santiagotawata/Desktop/KIT_WS 26:27/Data_science_for_engineerings/Challange_1_LaserCut-GmbH/DSF4E_Challenge1-2/10991360/Geo (14).DXF"))
