@@ -38,7 +38,7 @@ This project analyzes customer sales data and DXF design files from LaserCut Gmb
 
 ### **Step 1 – Data Cleaning \- Linus**
 
-* File: Analyse\_and\_clean\_sales\_csv.ipynb  
+* File: analyse\_and\_clean\_sales\_csv.ipynb  
 * Input: customers\_sales.csv  
 * Output: customers\_sales\_cleaned.csv  
 * Instructions:   
@@ -47,6 +47,7 @@ This project analyzes customer sales data and DXF design files from LaserCut Gmb
   3\. Clean and review: Apply the cleaning rules and review the cleaned data in section 4\.  
   4\. Export: Once satisfied with the results, run section 5 to generate the cleaned CSV.  
   The cleaning rules can be adjusted and reapplied at any time. Each cleaning iteration starts from the original sales data. Exporting again overwrites the previously generated cleaned CSV.
+
 
 ### **Step 2 – Customer Structure Analysis \- Lamar**
 
@@ -67,16 +68,16 @@ This project analyzes customer sales data and DXF design files from LaserCut Gmb
 #### Step 3.1 \- Extending the Dataset \- Trishna
 
 * File: extending\_data.ipynb  
-* Input: fixed\_helpers.py, customer\_sales\_cleaned.csv  
-* Output: customer\_sales\_with\_bounds.csv  
-* Instructions: This file should loads the functions for calculating the geometric features from fixed\_helpers.py and appends them to customer\_sales\_cleaned.csv file to create customer\_sales\_with\_bounds.csv 
+* Input: fixed\_helpers.py, customers\_sales\_cleaned.csv  
+* Output: customers\_sales\_with\_bounds.csv  
+* Instructions: This file should loads the functions for calculating the geometric features from fixed\_helpers.py and appends them to customers\_sales\_cleaned.csv file to create customers\_sales\_with\_bounds.csv 
 
   #### Step 3.2 \- Explorative Data Analysis \- Santiago
 
 * File: LaserCut\_EDA\_Feature\_Exploration.ipynb  
-* Input: customer\_sales\_with\_bounds.csv  
+* Input: customers\_sales\_with\_bounds.csv  
 * Output: Data Analysis of the Geometric features using statistics and visualizations  
-* Instructions: LaserCut\_EDA\_Feature\_Exploreation.ipynb analyses the geometric features by calling onto the features of customer\_sales\_cleaned.csv.  
+* Instructions: LaserCut\_EDA\_Feature\_Exploration.ipynb analyses the geometric features by calling onto the features of customers\_sales\_cleaned.csv.  
 *  
 
 ### **Step 5 – Additional Feature Analysis \- Lamar**
