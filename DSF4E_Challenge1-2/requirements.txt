@@ -1,6 +1,7 @@
 pandas
 matplotlib
 ezdxf
+numpy
 shapely
 jupyter
 scipy
