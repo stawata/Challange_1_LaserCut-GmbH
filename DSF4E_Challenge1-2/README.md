@@ -9,13 +9,14 @@ This project analyzes customer sales data and DXF design files from LaserCut Gmb
 * customers\_sales.csv – Original sales dataset  
 * 10991360/ – DXF files  
 * requirements.txt – Required Python packages  
-* Analyse\_and\_clean\_sales\_csv.ipynb \- Overview of sales csv and options to clean errors  
+* analyse\_and\_clean\_sales\_csv.ipynb \- Overview of sales csv and options to clean errors  
+* customers\_sales\_cleaned.csv \- Cleaned sales dataset  
 * customer\_structure\_analysis.ipynb \- Analysing customer structures (with visualizations)  
 * fixed\_helpers.py \- A selection of functions to extract and analyse data from dxf files, all working correctly  
 * additional\_feature.ipynb \- Additional feature implementation  
 * sales\_with\_all\_features.csv \- Dataset with all features including number of vertices  
-* extending\_datas.ipynb \- Adds geometric features and extends the dataset  
-* customer\_sales\_with\_bounds.csv \- Contains customer sales data with geometric features  
+* extending\_data.ipynb \- Adds geometric features and extends the dataset  
+* customers\_sales\_with\_bounds.csv \- Contains customer sales data with geometric features  
 * LaserCut\_EDA\_Feature\_Exploration.ipynb \- Feature analysis following EDA steps
 
 ## **3\. Installation and Requirements**
